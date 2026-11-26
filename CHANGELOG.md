@@ -1,3 +1,17 @@
+# Changelog
+
+## 1.0.2
+
+Auto-Explore Shearing Extension 1.0.2
+Added System menu > Mod > Bug reports > Auto-Explore Shearing Extension: a window that copies a bug report (versions, enabled mods, log) to post at https://github.com/gharkz/elin-mods-support/issues
+
+日本語
+システムメニュー > Mod > Bug reports > Auto-Explore Shearing Extension を追加。不具合報告(バージョン、有効なMod、ログ)をコピーして https://github.com/gharkz/elin-mods-support/issues に投稿できます。
+
+简体中文
+新增 系统菜单 > Mod > Bug reports > Auto-Explore Shearing Extension:可复制问题报告(版本、已启用模组、日志)并发布到 https://github.com/gharkz/elin-mods-support/issues 。
+
+
 # 1.0.1
 
 Fixed: auto-rest during shearing ignored your bed. When stamina ran low, the mod meditated on the spot instead of using AutoExplore's normal rest, so it never set your carried bed down, recovered slowly, and could leave you passing out mid-shearing. It now uses AutoExplore's own rest (sets a carried bed down, sleeps, packs it back up; otherwise rests as AutoExplore normally would), then carries on shearing. You no longer pass out without using your bed. Also: AI credits updated (Codex and Claude).

@@ -10,7 +10,7 @@ using Explorer = Elin_AutoExplore.Plugin;
 
 namespace AutoExploreShearing
 {
-    [BepInPlugin(Id, DisplayName, "1.0.1")]
+    [BepInPlugin(Id, DisplayName, Version)]
     // Elin creates a separate chainloader per package. A hard dependency cannot
     // see plugins loaded by another package's chainloader; validate at runtime.
     [BepInDependency("yuof.elin.autoExplore.mod", BepInDependency.DependencyFlags.SoftDependency)]
@@ -18,6 +18,7 @@ namespace AutoExploreShearing
     {
         public const string Id = "gharkz.autoexploreshearing";
         public const string DisplayName = "Auto-Explore Shearing Extension";
+        public const string Version = "1.0.2";
         private static ConfigEntry<bool> enableShearing;
         private sealed class FailedTarget { public int X, Z; public DateTime Until; }
         private static readonly ConditionalWeakTable<Chara, FailedTarget> failures = new ConditionalWeakTable<Chara, FailedTarget>();
@@ -26,14 +27,16 @@ namespace AutoExploreShearing
 
         private void Start()
         {
+            Support.BugReport.Init(DisplayName, Id, Version, Id, () => new[] { "Hooks installed: " + Installed + ", shearing enabled: " + (enableShearing?.Value.ToString() ?? "?") });
             try
             {
                 Install(Config);
-                Logger.LogInfo(DisplayName + " 1.0.1 active; early-exit and full-search hooks installed.");
+                Logger.LogInfo(DisplayName + " " + Version + " active; early-exit and full-search hooks installed.");
             }
             catch (Exception e)
             {
                 Logger.LogError(DisplayName + " disabled: " + e);
+                Support.BugReport.Note(e);
             }
         }
 
