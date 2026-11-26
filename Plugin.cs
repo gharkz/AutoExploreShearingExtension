@@ -18,7 +18,7 @@ namespace AutoExploreShearing
     {
         public const string Id = "gharkz.autoexploreshearing";
         public const string DisplayName = "Auto-Explore Shearing Extension";
-        public const string Version = "1.0.3";
+        public const string Version = "1.0.4";
         private static ConfigEntry<bool> enableShearing;
         private sealed class FailedTarget { public int X, Z; public DateTime Until; }
         private static readonly ConditionalWeakTable<Chara, FailedTarget> failures = new ConditionalWeakTable<Chara, FailedTarget>();
